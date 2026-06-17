@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StillWeb Control Panel</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">◉</div>
+          <div>
+            <h1>StillWeb</h1>
+            <p>Control panel</p>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Sections">
+          <button class="nav-item active" data-section="panel" type="button">Dashboard</button>
+          <button class="nav-item" data-section="blocking" type="button">Blocking</button>
+          <button class="nav-item" data-section="extras" type="button">Site tools</button>
+          <button class="nav-item" data-section="about" type="button">About</button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <p id="version-line">v0.2.0</p>
+          <p>Free forever</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="section active" id="section-panel">
+          <header class="section-head">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h2>Protection overview</h2>
+            </div>
+            <div class="master">
+              <div>
+                <p class="label">StillWeb</p>
+                <p class="value" id="master-status">On</p>
+              </div>
+              <button id="master-toggle" class="toggle on" type="button" aria-pressed="true">
+                <span class="knob"></span>
+              </button>
+            </div>
+          </header>
+
+          <div class="grid stats-grid">
+            <article class="panel-card">
+              <p class="label">Blocked this session</p>
+              <p class="stat" id="blocked-count">0</p>
+            </article>
+            <article class="panel-card">
+              <p class="label">Active modules</p>
+              <p class="stat" id="active-modules">0</p>
+            </article>
+            <article class="panel-card">
+              <p class="label">Filter lists</p>
+              <p class="stat small">EasyList + EasyPrivacy</p>
+            </article>
+          </div>
+
+          <article class="panel-card wide">
+            <h3>Quick summary</h3>
+            <p class="body-copy">
+              StillWeb runs quietly in the background. Flip modules on or off in
+              <strong>Blocking</strong> and <strong>Site tools</strong>. Changes apply
+              instantly — reload a tab if something looks stuck.
+            </p>
+          </article>
+        </section>
+
+        <section class="section" id="section-blocking">
+          <header class="section-head">
+            <div>
+              <p class="eyebrow">Blocking</p>
+              <h2>Core protection</h2>
+            </div>
+          </header>
+
+          <div class="feature-list" id="blocking-features"></div>
+        </section>
+
+        <section class="section" id="section-extras">
+          <header class="section-head">
+            <div>
+              <p class="eyebrow">Site tools</p>
+              <h2>Extra blockers</h2>
+            </div>
+          </header>
+
+          <div class="feature-list" id="extras-features"></div>
+        </section>
+
+        <section class="section" id="section-about">
+          <header class="section-head">
+            <div>
+              <p class="eyebrow">About</p>
+              <h2>Why StillWeb exists</h2>
+            </div>
+          </header>
+
+          <article class="panel-card wide about-card">
+            <p class="lead">
+              StillWeb is the ad blocker that just works.
+            </p>
+
+            <p>
+              I built this because I got tired of extensions that cost money, do not
+              work, or get blocked on sites. I did not want another subscription, another
+              login, or another “premium” tier. I just wanted an ad blocker that worked
+              without any fuss.
+            </p>
+
+            <p>
+              Free. Forever. No account. No credit card. No paywall. It just blocks ads
+              — like it is supposed to.
+            </p>
+
+            <p>
+              Chrome did not have many options that felt this simple, so I made StillWeb.
+              Turn it on, browse, and forget about it.
+            </p>
+
+            <div class="about-points">
+              <div>
+                <strong>Free forever</strong>
+                <span>No paid features. No locked settings.</span>
+              </div>
+              <div>
+                <strong>No account</strong>
+                <span>Install it and go. Nothing to sign up for.</span>
+              </div>
+              <div>
+                <strong>Just works</strong>
+                <span>Network blocking + cosmetic cleanup + site tools.</span>
+              </div>
+            </div>
+
+            <p class="fine-print">
+              Built by <a href="https://github.com/Solidifiedplaydoh/stillweb" target="_blank" rel="noopener noreferrer">Solidifiedplaydoh</a>.
+              Filter engine powered by Ghostery Adblocker. Lists from the EasyList project.
+            </p>
+          </article>
+
+          <div class="actions">
+            <button id="reset-settings" class="ghost-button" type="button">
+              Reset all settings to default
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

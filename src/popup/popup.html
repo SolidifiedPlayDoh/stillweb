@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StillWeb</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="hero">
+        <div class="logo" aria-hidden="true">◉</div>
+        <div>
+          <h1>StillWeb</h1>
+          <p class="tagline">The ad blocker that just works.</p>
+        </div>
+      </header>
+
+      <section class="status">
+        <div>
+          <p class="label">Protection</p>
+          <p class="value" id="status-text">On</p>
+        </div>
+        <button id="toggle" class="toggle on" type="button" aria-pressed="true">
+          <span class="knob"></span>
+        </button>
+      </section>
+
+      <section class="stats">
+        <p class="label">Blocked this session</p>
+        <p class="value large" id="blocked-count">0</p>
+      </section>
+
+      <button id="open-options" class="options-button" type="button">Control panel</button>
+
+      <footer class="footer">
+        <p>Free forever. No account. No nonsense.</p>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

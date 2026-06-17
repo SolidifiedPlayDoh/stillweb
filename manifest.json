@@ -1,0 +1,91 @@
+{
+  "manifest_version": 3,
+  "name": "StillWeb",
+  "short_name": "StillWeb",
+  "description": "The ad blocker that just works. Free forever.",
+  "version": "0.2.0",
+  "homepage_url": "https://solidified.dev/store/stillweb",
+  "author": "Solidifiedplaydoh",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "StillWeb — on",
+    "default_popup": "dist/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "dist/options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "dist/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "stillweb_rules_1",
+        "enabled": true,
+        "path": "rules/rules_1.json"
+      },
+      {
+        "id": "stillweb_rules_2",
+        "enabled": true,
+        "path": "rules/rules_2.json"
+      },
+      {
+        "id": "stillweb_rules_3",
+        "enabled": true,
+        "path": "rules/rules_3.json"
+      },
+      {
+        "id": "stillweb_rules_4",
+        "enabled": true,
+        "path": "rules/rules_4.json"
+      },
+      {
+        "id": "stillweb_rules_5",
+        "enabled": true,
+        "path": "rules/rules_5.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "dist/engine.bin"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
