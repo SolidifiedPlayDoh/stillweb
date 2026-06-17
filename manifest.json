@@ -3,7 +3,7 @@
   "name": "StillWeb",
   "short_name": "StillWeb",
   "description": "The ad blocker that just works. Free forever.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "homepage_url": "https://solidified.dev/store/stillweb",
   "author": "Solidifiedplaydoh",
   "icons": {
@@ -27,7 +27,8 @@
     "declarativeNetRequest",
     "declarativeNetRequestFeedback",
     "storage",
-    "alarms"
+    "alarms",
+    "downloads"
   ],
   "host_permissions": [
     "<all_urls>"

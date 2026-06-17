@@ -143,3 +143,71 @@ h1 {
   background: rgba(20, 184, 166, 0.12);
   border-color: rgba(20, 184, 166, 0.35);
 }
+
+.update-banner {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 159, 67, 0.35);
+  background: linear-gradient(135deg, rgba(255, 159, 67, 0.16), rgba(20, 184, 166, 0.08));
+}
+
+.update-banner.hidden {
+  display: none;
+}
+
+.update-banner__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffd08a;
+}
+
+.update-banner__text {
+  margin: 4px 0 10px;
+  font-size: 12px;
+  color: #d9e4f2;
+  line-height: 1.45;
+}
+
+.update-banner__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.update-button {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d9e4f2;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.update-button--primary {
+  color: #0b0f14;
+  background: linear-gradient(135deg, #7df9e8, #14b8a6);
+  border-color: rgba(125, 249, 232, 0.45);
+  font-weight: 600;
+}
+
+.update-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.update-steps {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #9fb0c4;
+}
+
+.update-steps.hidden {
+  display: none;
+}

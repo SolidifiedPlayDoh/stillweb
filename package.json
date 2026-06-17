@@ -1,6 +1,6 @@
 {
   "name": "stillweb",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "StillWeb — the ad blocker that just works.",
   "type": "module",

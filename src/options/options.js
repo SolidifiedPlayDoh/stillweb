@@ -172,16 +172,96 @@ resetButton.addEventListener('click', async () => {
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local' || !changes.stillweb_settings) {
+  if (area !== 'local') {
     return;
   }
 
-  settings = changes.stillweb_settings.newValue;
-  render();
+  if (changes.stillweb_settings) {
+    settings = changes.stillweb_settings.newValue;
+    render();
+  }
+
+  if (changes.stillweb_update || changes.stillweb_update_dismissed) {
+    refreshUpdateCard();
+  }
+});
+
+const updateCard = document.getElementById('update-card');
+const updateCardTitle = document.getElementById('update-card-title');
+const updateCardAction = document.getElementById('update-card-action');
+const updateCardSteps = document.getElementById('update-card-steps');
+const updateCardDismiss = document.getElementById('update-card-dismiss');
+
+let pendingOptionsUpdate = null;
+
+function showUpdateCard(info) {
+  pendingOptionsUpdate = info;
+  updateCardTitle.textContent = `StillWeb v${info.version}`;
+  updateCard.hidden = false;
+  updateCard.classList.remove('hidden');
+  updateCardSteps.hidden = true;
+  updateCardSteps.classList.add('hidden');
+  updateCardAction.disabled = false;
+  updateCardAction.textContent = 'Get update';
+}
+
+function hideUpdateCard() {
+  pendingOptionsUpdate = null;
+  updateCard.hidden = true;
+  updateCard.classList.add('hidden');
+}
+
+async function refreshUpdateCard() {
+  const response = await chrome.runtime.sendMessage({ action: 'getUpdateInfo' });
+
+  if (response.notify && response.info) {
+    showUpdateCard(response.info);
+    return;
+  }
+
+  hideUpdateCard();
+}
+
+updateCardAction?.addEventListener('click', async () => {
+  if (!pendingOptionsUpdate?.downloadUrl) {
+    return;
+  }
+
+  updateCardAction.disabled = true;
+  updateCardAction.textContent = 'Downloading…';
+
+  const result = await chrome.runtime.sendMessage({
+    action: 'startUpdate',
+    downloadUrl: pendingOptionsUpdate.downloadUrl,
+  });
+
+  if (result?.ok) {
+    updateCardSteps.hidden = false;
+    updateCardSteps.classList.remove('hidden');
+    updateCardAction.textContent = 'Downloaded';
+  } else {
+    updateCardAction.disabled = false;
+    updateCardAction.textContent = 'Get update';
+  }
+});
+
+updateCardDismiss?.addEventListener('click', async () => {
+  if (!pendingOptionsUpdate?.version) {
+    hideUpdateCard();
+    return;
+  }
+
+  await chrome.runtime.sendMessage({
+    action: 'dismissUpdate',
+    version: pendingOptionsUpdate.version,
+  });
+  hideUpdateCard();
 });
 
 versionLine.textContent = `v${chrome.runtime.getManifest().version}`;
 renderFeatureLists();
 bindNavigation();
 refreshStatus();
+refreshUpdateCard();
 setInterval(refreshStatus, 2000);
+setInterval(refreshUpdateCard, 5000);

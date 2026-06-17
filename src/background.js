@@ -1,6 +1,13 @@
 import { parse } from 'tldts-experimental';
 import { FiltersEngine } from '@ghostery/adblocker';
 import {
+  checkForUpdate,
+  getStoredUpdateInfo,
+  shouldNotify,
+  UPDATE_DISMISSED_KEY,
+  UPDATE_CONFIG,
+} from './shared/updates.js';
+import {
   DEFAULT_SETTINGS,
   isCosmeticActive,
   isNetworkActive,
@@ -140,6 +147,41 @@ function handleCosmeticsMessage(msg, sender) {
   });
 }
 
+async function refreshUpdateBadge() {
+  const { info, dismissedVersion } = await getStoredUpdateInfo();
+
+  if (shouldNotify(info, dismissedVersion)) {
+    await chrome.action.setBadgeBackgroundColor({ color: '#ff9f43' });
+    await chrome.action.setBadgeText({ text: '!' });
+    return;
+  }
+
+  await chrome.action.setBadgeText({ text: '' });
+}
+
+async function runUpdateCheck() {
+  const currentVersion = chrome.runtime.getManifest().version;
+  const info = await checkForUpdate(currentVersion);
+  await refreshUpdateBadge();
+  return info;
+}
+
+async function dismissUpdate(version) {
+  await chrome.storage.local.set({ [UPDATE_DISMISSED_KEY]: version });
+  await refreshUpdateBadge();
+}
+
+async function startUpdate(downloadUrl) {
+  await chrome.downloads.download({
+    url: downloadUrl,
+    filename: 'stillweb-chrome.zip',
+    conflictAction: 'uniquify',
+    saveAs: false,
+  });
+
+  await chrome.tabs.create({ url: 'chrome://extensions/' });
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.action === 'getSettings') {
     sendResponse({ settings });
@@ -196,16 +238,67 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return false;
   }
 
+  if (msg.action === 'getUpdateInfo') {
+    getStoredUpdateInfo()
+      .then(({ info, dismissedVersion }) => {
+        sendResponse({
+          info,
+          dismissedVersion,
+          notify: shouldNotify(info, dismissedVersion),
+          currentVersion: chrome.runtime.getManifest().version,
+        });
+      })
+      .catch(() => {
+        sendResponse({
+          info: null,
+          dismissedVersion: null,
+          notify: false,
+          currentVersion: chrome.runtime.getManifest().version,
+        });
+      });
+    return true;
+  }
+
+  if (msg.action === 'checkForUpdate') {
+    runUpdateCheck()
+      .then(async (info) => {
+        const { dismissedVersion } = await getStoredUpdateInfo();
+        sendResponse({ info, notify: shouldNotify(info, dismissedVersion) });
+      })
+      .catch(() => sendResponse({ info: null, notify: false }));
+    return true;
+  }
+
+  if (msg.action === 'dismissUpdate') {
+    dismissUpdate(msg.version || '')
+      .then(() => sendResponse({ ok: true }))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+
+  if (msg.action === 'startUpdate') {
+    startUpdate(msg.downloadUrl)
+      .then(() => sendResponse({ ok: true }))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+
   return false;
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local' || !changes[SETTINGS_KEY]) {
+  if (area !== 'local') {
     return;
   }
 
-  settings = mergeSettings(changes[SETTINGS_KEY].newValue);
-  applyNetworkRules().catch(() => {});
+  if (changes[SETTINGS_KEY]) {
+    settings = mergeSettings(changes[SETTINGS_KEY].newValue);
+    applyNetworkRules().catch(() => {});
+  }
+
+  if (changes.stillweb_update || changes.stillweb_update_dismissed) {
+    refreshUpdateBadge().catch(() => {});
+  }
 });
 
 chrome.declarativeNetRequest.onRuleMatchedDebug?.addListener(() => {
@@ -219,12 +312,15 @@ async function bootstrap() {
   await loadRuleSetIds();
   await loadEngine();
   await applyNetworkRules();
-  chrome.alarms.create('stillweb-heartbeat', { periodInMinutes: 60 });
+  await runUpdateCheck().catch(() => {});
+  chrome.alarms.create('stillweb-update-check', {
+    periodInMinutes: UPDATE_CONFIG.checkPeriodMinutes,
+  });
 }
 
 chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === 'stillweb-heartbeat') {
-    chrome.storage.local.get(BLOCKED_KEY).catch(() => {});
+  if (alarm.name === 'stillweb-update-check') {
+    runUpdateCheck().catch(() => {});
   }
 });
 

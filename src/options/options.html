@@ -48,6 +48,29 @@
             </div>
           </header>
 
+          <article class="panel-card wide update-card hidden" id="update-card" hidden>
+            <div class="update-card__head">
+              <div>
+                <p class="label">Update available</p>
+                <h3 id="update-card-title">StillWeb v0.2.1</h3>
+              </div>
+              <button id="update-card-action" class="update-card__button" type="button">
+                Get update
+              </button>
+            </div>
+            <p class="body-copy" id="update-card-copy">
+              A newer build is ready. StillWeb can download it for you — then unzip, replace your
+              folder, and hit Reload on the extensions page.
+            </p>
+            <p class="update-card__steps hidden" id="update-card-steps" hidden>
+              Download started. Unzip the file, replace your StillWeb folder, then click Reload on
+              chrome://extensions.
+            </p>
+            <button id="update-card-dismiss" class="update-card__dismiss" type="button">
+              Remind me later
+            </button>
+          </article>
+
           <div class="grid stats-grid">
             <article class="panel-card">
               <p class="label">Blocked this session</p>
