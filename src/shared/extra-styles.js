@@ -62,17 +62,35 @@ export const YOUTUBE_CSS = `
   ytd-compact-promoted-video-renderer,
   ytd-promoted-video-renderer,
   ytd-promoted-sparkles-text-search-renderer,
+  ytd-action-companion-ad-renderer,
+  ytd-carousel-ad-renderer,
+  yt-mealbar-promo-renderer,
+  ytd-compact-promoted-item-renderer,
+  ytd-brand-video-singleton-renderer,
+  ytd-video-masthead-ad-v3-renderer,
+  ytd-shorts-landscape-shot-player-overlay-renderer,
   .ytd-display-ad-renderer,
   #masthead-ad,
   #player-ads,
   .ytp-ad-module,
   .ytp-ad-overlay-slot,
+  .ytp-ad-overlay-container,
   .ytp-ad-text-overlay,
   .ytp-ad-image-overlay,
+  .ytp-ad-player-overlay,
+  .ytp-ad-player-overlay-instream-info,
+  .ytp-ad-action-interstitial,
+  .ytp-ad-preview-container,
+  .ytp-ad-text,
+  .ytp-ad-badge,
+  .ytp-ad-progress,
   .video-ads,
   .ad-container,
   .ad-showing .ad-interrupting,
   #offer-module,
+  ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+  ytd-rich-item-renderer:has(ytd-display-ad-renderer),
+  ytd-rich-item-renderer:has(ytd-promoted-sparkles-web-renderer),
   ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"] {
     display: none !important;
     visibility: hidden !important;
@@ -81,5 +99,10 @@ export const YOUTUBE_CSS = `
     height: 0 !important;
     max-height: 0 !important;
     overflow: hidden !important;
+  }
+
+  .ad-showing video,
+  .ad-interrupting video {
+    opacity: 0 !important;
   }
 `;

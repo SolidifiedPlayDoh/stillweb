@@ -15,6 +15,7 @@ const COPY_PATHS = [
   'assets',
   'dist/background.js',
   'dist/content.js',
+  'dist/youtube-main.js',
   'dist/engine.bin',
   'dist/popup',
   'dist/options',

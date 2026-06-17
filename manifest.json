@@ -3,7 +3,7 @@
   "name": "StillWeb",
   "short_name": "StillWeb",
   "description": "The ad blocker that just works. Free forever.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "homepage_url": "https://solidified.dev/store/stillweb",
   "author": "Solidifiedplaydoh",
   "icons": {
@@ -38,6 +38,18 @@
     "type": "module"
   },
   "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://youtube.com/*",
+        "*://m.youtube.com/*"
+      ],
+      "js": [
+        "dist/youtube-main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
     {
       "matches": [
         "<all_urls>"

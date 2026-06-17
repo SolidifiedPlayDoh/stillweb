@@ -28,5 +28,6 @@ await cp(path.join(root, 'src/popup/popup.js'), path.join(root, 'dist/popup/popu
 await cp(path.join(root, 'src/options/options.html'), path.join(root, 'dist/options/options.html'));
 await cp(path.join(root, 'src/options/options.css'), path.join(root, 'dist/options/options.css'));
 await cp(path.join(root, 'src/options/options.js'), path.join(root, 'dist/options/options.js'));
+await cp(path.join(root, 'src/content/youtube-main.js'), path.join(root, 'dist/youtube-main.js'));
 
 console.log('Bundled StillWeb scripts.');
